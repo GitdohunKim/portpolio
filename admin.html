@@ -50,17 +50,18 @@
     .hero {
       position: relative;
       padding: 46px 0 30px;
-      overflow: hidden;
     }
     .hero::before {
       content: "";
       position: absolute;
-      top: -170px; right: -140px;
-      width: 460px; height: 460px;
+      top: -190px; right: -150px;
+      width: 520px; height: 520px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(0, 163, 146, 0.13) 0%, rgba(11, 79, 156, 0.06) 45%, transparent 70%);
+      background: radial-gradient(circle, rgba(0, 163, 146, 0.12) 0%, rgba(11, 79, 156, 0.05) 45%, transparent 68%);
       pointer-events: none;
+      z-index: 0;
     }
+    .hero > * { position: relative; z-index: 1; }
     .org { display: flex; align-items: center; gap: 10px; margin-bottom: 26px; position: relative; }
     .org .mark {
       display: inline-flex; align-items: center; justify-content: center;
@@ -257,6 +258,9 @@
       text-align: left;
       padding: 0;
     }
+    .setup .head { text-align: center; margin-bottom: 14px; }
+    .setup .head .ico { margin-bottom: 14px; }
+    .setup .head p { max-width: 44ch; }
     .setup .step {
       display: flex; gap: 12px;
       padding: 14px 0;
@@ -362,7 +366,7 @@
         <span class="mark">SLI</span>
         <span class="name">(주)에스엘아이평생교육원</span>
       </div>
-      <p class="kicker">2026 전남 AI·디지털 배움터 성과공유회<span class="sep">|</span>차년도 사업 아이디어</p>
+      <p class="kicker">2026 전남 AI·디지털 배움터 성과공유회</p>
       <h1>차년도 사업 아이디어</h1>
       <p class="lede">성과공유회에서 남겨 주신 아이디어를 한자리에 모았습니다.</p>
     </header>
@@ -400,9 +404,11 @@
 
     <section class="state on" id="stateSetup">
       <div class="setup">
-        <div class="ico" aria-hidden="true">🔗</div>
-        <h2>응답 시트를 연결해 주세요</h2>
-        <p>아이디어는 방명록 응답이 쌓이는 구글 시트에서 불러옵니다. 아래 주소를 한 번만 넣어 두면 이 기기에 기억됩니다.</p>
+        <div class="head">
+          <div class="ico" aria-hidden="true">🔗</div>
+          <h2>응답 시트를 연결해 주세요</h2>
+          <p>아이디어는 방명록 응답이 쌓이는 구글 시트에서 불러옵니다. 아래 주소를 한 번만 넣어 두면 이 기기에 기억됩니다.</p>
+        </div>
         <div style="margin-top:22px">
           <div class="step">
             <span class="num">1</span>
@@ -735,6 +741,8 @@
     function showState(name) {
       grid.hidden = true;
       grid.style.display = "none";
+      var bar = document.querySelector(".toolbar");
+      if (bar) bar.style.display = (name === "setup" || name === "error") ? "none" : "";
       [stateSetup, stateEmpty, stateError, stateLoading].forEach(function (el) { el.classList.remove("on"); });
       if (name === "loading") { stateLoading.classList.add("on"); }
       else if (name === "setup") { stateSetup.classList.add("on"); }
@@ -793,12 +801,14 @@
           grid.innerHTML = "";
           grid.classList.add("on");
           showState("empty");
+          stateEmpty.querySelector(".ico").textContent = "🔍";
           stateEmpty.querySelector("h2").textContent = "검색 결과가 없어요";
           stateEmpty.querySelector("p").innerHTML = "다른 말로 다시 찾아보세요.";
         }
         return;
       }
 
+      stateEmpty.querySelector(".ico").textContent = "🌱";
       stateEmpty.querySelector("h2").textContent = "아직 남겨진 아이디어가 없어요";
       stateEmpty.querySelector("p").innerHTML = "방명록에 아이디어가 등록되면 이곳에 차곡차곡 쌓입니다. 잠시 뒤 <b>새로고침</b>을 눌러 보세요.";
 
