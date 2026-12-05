@@ -311,6 +311,14 @@
       display: none;
     }
     .setup .err.on { display: block; }
+    .setup .link {
+      margin-top: 14px;
+      border: 0; background: none; padding: 0;
+      color: var(--muted); font: inherit; font-size: 12.5px;
+      text-decoration: underline; text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    .setup .link:hover { color: var(--teal); }
 
     /* 스켈레톤 */
     .skel { border: 1px solid var(--line); border-radius: var(--r-md); padding: 22px; min-height: 132px; }
@@ -428,6 +436,7 @@
           <button class="btn-primary" type="submit">불러오기</button>
         </form>
         <p class="err" id="setupErr"></p>
+        <button class="link" type="button" id="disconnectBtn" hidden>이 기기에 저장된 연결 해제</button>
       </div>
     </section>
 
@@ -861,8 +870,21 @@
 
     $("sheetLink").addEventListener("click", function () {
       $("sheetInput").value = currentRef ? currentRef.key : "";
+      $("disconnectBtn").hidden = !currentRef;
       showState("setup");
       $("sheetInput").focus();
+    });
+
+    $("disconnectBtn").addEventListener("click", function () {
+      clearRef();
+      currentRef = null;
+      items = [];
+      $("sheetInput").value = "";
+      $("disconnectBtn").hidden = true;
+      countNum.textContent = "0";
+      countOf.hidden = true;
+      stamp.textContent = "";
+      showState("setup");
     });
 
     $("setupForm").addEventListener("submit", function (ev) {
@@ -875,6 +897,7 @@
         errEl.classList.add("on");
         return;
       }
+      $("disconnectBtn").hidden = false;
       currentRef = ref;
       load(ref).then(function (ok) {
         if (ok) { saveRef(ref); renderStamp(); }
