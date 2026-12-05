@@ -1,54 +1,39 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#FFFFFF" />
   <title>2026 전라남도 AI·디지털 배움터 성과공유회 방명록</title>
   <style>
     :root {
-      --bg: #F1F5F6;
+      color-scheme: light;
+      --bg: #FFFFFF;
       --surface: #FFFFFF;
-      --surface-soft: #F4F7F8;
-      --surface-hover: #EAF0F2;
-      --teal: #007B6E;
-      --teal-b: #00A08E;
-      --teal-dark: #0B7F8E;
-      --teal-tint: #E3F4F1;
+      --surface-soft: #F4F8F9;
+      --surface-hover: #EBF2F3;
+      --teal: #00786B;
+      --teal-b: #009B8C;
+      --teal-dark: #0A6C7B;
+      --teal-tint: #E6F5F2;
       --blue: #0B4F9C;
       --text: #0F2236;
-      --text-mid: #3F5164;
-      --text-sub: #6E7E8E;
-      --border: #E3EAEE;
+      --text-mid: #3D5063;
+      --text-sub: #6C7D8C;
+      --border: #E3EBEF;
+      --hairline: #EDF2F4;
       --danger: #C23A2E;
       --red-dot: #E3172A;
-      --shadow: 0 1px 2px rgba(15, 34, 54, 0.04), 0 14px 40px rgba(15, 34, 54, 0.07);
-      --shadow-cta: 0 14px 32px rgba(0, 128, 120, 0.28);
-      --radius: 30px;
-      --radius-md: 24px;
+      --shadow: 0 1px 2px rgba(15, 34, 54, 0.04), 0 10px 30px rgba(15, 34, 54, 0.06);
+      --shadow-cta: 0 12px 28px rgba(0, 122, 110, 0.22);
+      --radius: 28px;
+      --radius-md: 22px;
       --radius-sm: 16px;
     }
 
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0f1618;
-        --surface: #172124;
-        --surface-soft: #1d2a2d;
-        --surface-hover: #243337;
-        --teal: #22a69f;
-        --teal-b: #28bdb4;
-        --teal-dark: #1b8781;
-        --teal-tint: rgba(34, 166, 159, 0.14);
-        --blue: #7ab3f5;
-        --text: #eef3f4;
-        --text-mid: #c5d1d4;
-        --text-sub: #9cb0b5;
-        --border: #263539;
-        --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
-        --shadow-cta: 0 12px 28px rgba(0, 160, 142, 0.22);
-      }
-    }
-
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { background: #FFFFFF; }
     body {
       margin: 0;
       font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
@@ -79,7 +64,7 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      border: 0;
+      border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
       padding: 8px 14px;
@@ -87,7 +72,7 @@
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: var(--shadow);
+      box-shadow: 0 1px 2px rgba(15, 34, 54, 0.04);
     }
     .badge-template {
       font-size: 11px;
@@ -100,6 +85,7 @@
 
     .hero-card {
       background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 28px 22px 26px;
       box-shadow: var(--shadow);
@@ -115,7 +101,7 @@
       width: 240px;
       height: 240px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(0, 160, 142, 0.11) 0%, rgba(11, 79, 156, 0.06) 45%, transparent 72%);
+      background: radial-gradient(circle, rgba(0, 155, 140, 0.10) 0%, rgba(11, 79, 156, 0.05) 45%, transparent 72%);
       pointer-events: none;
     }
     .hero-card::after {
@@ -126,7 +112,7 @@
       width: 150px;
       height: 150px;
       border-radius: 50%;
-      border: 18px solid rgba(0, 160, 142, 0.06);
+      border: 18px solid rgba(0, 155, 140, 0.05);
       pointer-events: none;
     }
     .hero-card > * { position: relative; z-index: 1; }
@@ -146,7 +132,7 @@
       place-items: center;
       font-weight: 800;
       font-size: 14px;
-      box-shadow: 0 4px 14px rgba(15, 34, 54, 0.10);
+      box-shadow: 0 4px 14px rgba(15, 34, 54, 0.09);
       border: 2px solid var(--teal-tint);
     }
     .org-text { text-align: left; }
@@ -201,6 +187,7 @@
       align-items: center;
       gap: 8px;
       background: var(--surface-soft);
+      border: 1px solid var(--hairline);
       padding: 7px 14px;
       border-radius: 999px;
       font-size: 13.5px;
@@ -222,17 +209,18 @@
       gap: 14px;
       padding: 16px 18px;
       border-radius: var(--radius-md);
-      border: 0;
+      border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
       text-align: left;
       cursor: pointer;
-      box-shadow: var(--shadow);
-      transition: transform 0.12s ease;
+      box-shadow: 0 1px 2px rgba(15, 34, 54, 0.04);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
-    .menu-btn:active { transform: scale(0.99); }
+    .menu-btn:active { transform: scale(0.99); box-shadow: 0 1px 2px rgba(15, 34, 54, 0.05); }
     .menu-btn.primary {
-      background: linear-gradient(135deg, var(--teal-b), var(--teal-dark));
+      background: linear-gradient(135deg, #00998A, #0A6C7B);
+      border-color: transparent;
       padding: 20px 18px 20px 20px;
       color: #ffffff;
       box-shadow: var(--shadow-cta);
@@ -255,12 +243,14 @@
     .menu-info { flex: 1; }
     .menu-title { font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; display: block; }
     .menu-desc { font-size: 13px; color: var(--text-sub); margin-top: 2px; display: block; }
-    .menu-btn.primary .menu-desc { color: rgba(255, 255, 255, 0.88); }
-    .menu-arrow { font-size: 18px; opacity: 0.65; }
+    .menu-btn.primary .menu-desc { color: rgba(255, 255, 255, 0.9); }
+    .menu-arrow { font-size: 18px; opacity: 0.5; }
+    .menu-btn.primary .menu-arrow { opacity: 0.75; }
 
     /* Sections inside subviews */
     .section-card {
       background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 24px 20px;
       margin-top: 14px;
@@ -275,7 +265,7 @@
       right: 0;
       top: 0;
       height: 92px;
-      background: linear-gradient(180deg, rgba(0, 160, 142, 0.06), rgba(255, 255, 255, 0));
+      background: linear-gradient(180deg, rgba(0, 155, 140, 0.05), rgba(255, 255, 255, 0));
       pointer-events: none;
     }
     .section-card > * { position: relative; z-index: 1; }
@@ -298,6 +288,7 @@
       font-size: 19px;
       font-weight: 800;
       letter-spacing: -0.02em;
+      color: var(--text);
     }
     .sec-sub {
       margin: 0 0 18px;
@@ -313,7 +304,7 @@
       margin-top: 12px;
     }
     .chip-btn {
-      border: 0;
+      border: 1px solid var(--border);
       background: var(--surface-soft);
       color: var(--text-mid);
       padding: 8px 14px;
@@ -324,6 +315,7 @@
     }
     .chip-btn.active {
       background: var(--teal-tint);
+      border-color: transparent;
       color: var(--teal);
       box-shadow: 0 0 0 1.5px var(--teal-b) inset;
     }
@@ -335,7 +327,7 @@
       gap: 0;
     }
     .tl-item {
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--hairline);
       padding: 16px 2px;
       background: transparent;
     }
@@ -358,6 +350,7 @@
       padding: 10px 13px;
       border-radius: 14px;
       background: var(--surface-soft);
+      border: 1px solid var(--hairline);
       font-size: 12.5px;
       color: var(--text-mid);
     }
@@ -371,6 +364,7 @@
       font-size: 14px;
       font-weight: 700;
       margin-bottom: 4px;
+      color: var(--text);
     }
     .req {
       font-size: 11px;
@@ -384,6 +378,7 @@
       font-size: 11px;
       color: var(--text-sub);
       background: var(--surface-soft);
+      border: 1px solid var(--hairline);
       padding: 1px 7px;
       border-radius: 999px;
       font-weight: 600;
@@ -397,7 +392,7 @@
       margin-bottom: 8px;
     }
     .role-chip {
-      border: 0;
+      border: 1px solid var(--border);
       background: var(--surface-soft);
       color: var(--text-mid);
       padding: 8px 13px;
@@ -409,66 +404,29 @@
     }
     .role-chip.checked {
       background: var(--surface);
+      border-color: transparent;
       color: var(--teal);
-      box-shadow: 0 0 0 2px var(--teal-b) inset, 0 6px 16px rgba(0, 144, 127, 0.12);
+      box-shadow: 0 0 0 2px var(--teal-b) inset, 0 4px 12px rgba(0, 144, 127, 0.10);
     }
 
     input[type="text"], input[type="tel"], textarea {
       width: 100%;
       padding: 14px 16px;
       border-radius: var(--radius-sm);
-      border: 0;
+      border: 1px solid var(--border);
       background: var(--surface-soft);
       color: var(--text);
       font-family: inherit;
       font-size: 15.5px;
       outline: none;
       box-shadow: 0 0 0 1.5px transparent inset;
-      transition: box-shadow 0.15s, background 0.15s;
+      transition: box-shadow 0.15s, background 0.15s, border-color 0.15s;
     }
+    input::placeholder, textarea::placeholder { color: #9AA9B4; }
     input[type="text"]:focus, input[type="tel"]:focus, textarea:focus {
       background: var(--surface);
-      box-shadow: 0 0 0 2px var(--teal-b) inset, 0 6px 18px rgba(0, 144, 127, 0.10);
-    }
-
-    /* Signature Pad */
-    .sig-wrap {
-      border: 1.5px dashed var(--teal-b);
-      border-radius: var(--radius-sm);
-      background: #ffffff;
-      position: relative;
-      overflow: hidden;
-      touch-action: none;
-    }
-    canvas#sigPad {
-      display: block;
-      width: 100%;
-      height: 170px;
-      cursor: crosshair;
-    }
-    .sig-placeholder {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      color: #9aa8ad;
-      font-size: 13px;
-      pointer-events: none;
-    }
-    .sig-actions {
-      display: flex;
-      justify-content: flex-end;
-      margin-top: 8px;
-    }
-    .btn-ghost {
-      border: 0;
-      background: var(--surface-soft);
-      color: var(--text-mid);
-      padding: 7px 13px;
-      border-radius: 10px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
+      border-color: transparent;
+      box-shadow: 0 0 0 2px var(--teal-b) inset, 0 4px 14px rgba(0, 144, 127, 0.10);
     }
 
     .submit-btn {
@@ -477,14 +435,14 @@
       padding: 16px;
       border: none;
       border-radius: var(--radius-sm);
-      background: linear-gradient(135deg, var(--teal-b), var(--teal-dark));
+      background: linear-gradient(135deg, #00998A, #0A6C7B);
       color: #ffffff;
       font-size: 15.5px;
       font-weight: 800;
       cursor: pointer;
       box-shadow: var(--shadow-cta);
     }
-    .submit-btn:active { opacity: 0.92; }
+    .submit-btn:active { opacity: 0.93; }
 
     .toast {
       margin-top: 12px;
@@ -494,8 +452,8 @@
       font-weight: 600;
       display: none;
     }
-    .toast.ok { display: block; background: var(--teal-tint); color: var(--teal); border: 1px solid var(--teal); }
-    .toast.err { display: block; background: rgba(217, 72, 72, 0.12); color: var(--danger); border: 1px solid var(--danger); }
+    .toast.ok { display: block; background: var(--teal-tint); color: var(--teal); border: 1px solid rgba(0, 123, 110, 0.35); }
+    .toast.err { display: block; background: #FDEEEC; color: var(--danger); border: 1px solid rgba(194, 58, 46, 0.35); }
 
     .saved-list {
       margin-top: 16px;
@@ -511,7 +469,9 @@
       padding: 12px 14px;
       border-radius: 14px;
       background: var(--surface-soft);
+      border: 1px solid var(--hairline);
       font-size: 13px;
+      color: var(--text);
     }
     .saved-row img { height: 34px; background: #fff; border-radius: 8px; border: 1px solid var(--border); flex-shrink: 0; }
     .saved-msg { margin-top: 4px; font-size: 12.5px; color: var(--text-mid); }
@@ -525,6 +485,11 @@
     .footer a { color: var(--teal); font-weight: 700; text-decoration: none; }
 
     .hidden { display: none !important; }
+
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--teal-b);
+      outline-offset: 2px;
+    }
   </style>
 </head>
 <body>
@@ -552,7 +517,6 @@
       </h1>
       <div class="meta-pills">
         <div class="meta-pill"><span class="lbl">일시</span><span class="val">2026. 12. 5.(토) 15:00 – 18:00</span></div>
-        <div class="meta-pill"><span class="lbl">장소</span><span class="val">김대중컨벤션센터 (통합-206·207)</span></div>
       </div>
     </section>
 
@@ -563,7 +527,7 @@
           <span class="menu-icon">✍️</span>
           <span class="menu-info">
             <span class="menu-title">방명록 남기기</span>
-            <span class="menu-desc">소속 · 성함 · 소감 한마디 · 현장 전자서명</span>
+            <span class="menu-desc">소속 · 성함 · 소감 한마디</span>
           </span>
           <span class="menu-arrow">›</span>
         </button>
@@ -571,8 +535,8 @@
         <button class="menu-btn" type="button" onclick="openView('guide')">
           <span class="menu-icon">📅</span>
           <span class="menu-info">
-            <span class="menu-title">행사 일정 · 오시는 길</span>
-            <span class="menu-desc">15:00–18:00 시간표 · 장소 · 주차 안내</span>
+            <span class="menu-title">행사 일정</span>
+            <span class="menu-desc">15:00–18:00 시간표 · 순서 안내</span>
           </span>
           <span class="menu-arrow">›</span>
         </button>
@@ -591,7 +555,7 @@
     <!-- VIEW 2: 방명록 작성 -->
     <main id="viewGuestbook" class="hidden">
       <section class="section-card">
-        <div class="sec-head"><span class="sec-num">01</span><h2>방명록 서명</h2></div>
+        <div class="sec-head"><span class="sec-num">01</span><h2>방명록 작성</h2></div>
         <p class="sec-sub">참석해 주셔서 감사합니다. 주민등록번호 등 민감정보는 수집하지 않습니다.</p>
 
         <div class="field">
@@ -622,18 +586,6 @@
           <div class="field-hint" style="text-align:right;margin-top:6px;"><span id="msgCount">0</span> / 300</div>
         </div>
 
-        <div class="field">
-          <div class="field-label">서명 <span class="req">필수</span></div>
-          <p class="field-hint">손가락이나 마우스로 칸 안에 서명해 주세요.</p>
-          <div class="sig-wrap">
-            <canvas id="sigPad"></canvas>
-            <div class="sig-placeholder" id="sigPlaceholder">여기에 서명</div>
-          </div>
-          <div class="sig-actions">
-            <button class="btn-ghost" type="button" id="clearSigBtn">지우고 다시 쓰기</button>
-          </div>
-        </div>
-
         <div class="toast" id="gbToast"></div>
         <button class="submit-btn" type="button" id="submitGbBtn">방명록 등록하기</button>
 
@@ -641,7 +593,7 @@
       </section>
     </main>
 
-    <!-- VIEW 3: 행사 일정 · 오시는 길 -->
+    <!-- VIEW 3: 행사 일정 -->
     <main id="viewGuide" class="hidden">
       <section class="section-card">
         <div class="sec-head"><span class="sec-num">01</span><h2>오늘의 일정</h2></div>
@@ -664,31 +616,13 @@
           </div>
           <div class="tl-item">
             <div class="tl-tag">16:00 – 17:00 · 03</div>
-            <div class="tl-title">우수사례 릴레이 스피치 & 차년도 아이디어 공유</div>
+            <div class="tl-title">우수사례 릴레이 스피치 &amp; 차년도 아이디어 공유</div>
             <div class="tl-note">완도 · 함평 · 순천 · 해남 · 목포 · 광양 6개 현장 이야기와 내년 사업 제안</div>
           </div>
           <div class="tl-item">
             <div class="tl-tag">17:00 – 18:00 · 04</div>
             <div class="tl-title">만찬 및 네트워킹</div>
             <div class="tl-note">식사와 함께 서로의 이야기를 나누며 마무리합니다.</div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section-card">
-        <div class="sec-head"><span class="sec-num">02</span><h2>행사장 · 주차 안내</h2></div>
-        <p class="sec-sub">김대중컨벤션센터 (광주광역시 서구 상무누리로 30)</p>
-        <div class="timeline">
-          <div class="tl-item">
-            <div class="tl-tag">장소</div>
-            <div class="tl-title">김대중컨벤션센터 통합-206 · 207</div>
-            <div class="tl-place">2층 회의실 구역</div>
-            <div class="tl-note">행사장 개방 13:00 ~ 18:00</div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-tag">주차</div>
-            <div class="tl-title">김대중컨벤션센터 지하·지상 주차장</div>
-            <div class="tl-box">사전 미등록 차량은 현장 <strong>1층 주차통제실</strong> 방문 등록 또는 일일 주차권(종일권 8,000원) 이용이 필요합니다.</div>
           </div>
         </div>
       </section>
@@ -744,10 +678,9 @@
       document.getElementById(views[name]).classList.remove("hidden");
       document.getElementById("backHomeBtn").classList.toggle("hidden", name === "home");
       document.getElementById("openAdminBtn").classList.toggle("hidden", name === "admin");
-      document.getElementById("appWrap").classList.toggle("wide-view", name === "admin" || name === "guide");
+      document.getElementById("appWrap").classList.toggle("wide-view", name === "admin");
       window.scrollTo({ top: 0, behavior: "smooth" });
       if (name === "guestbook") {
-        setTimeout(resizeCanvas, 30);
         renderRecent();
       }
       if (name === "admin") renderAdmin();
@@ -773,65 +706,6 @@
       document.getElementById("msgCount").textContent = gbMsg.value.length;
     });
 
-    // Signature Pad
-    const canvas = document.getElementById("sigPad");
-    const ctx = canvas.getContext("2d");
-    let drawing = false;
-    let hasSigned = false;
-
-    function resizeCanvas() {
-      const rect = canvas.getBoundingClientRect();
-      if (!rect.width) return;
-      const ratio = window.devicePixelRatio || 1;
-      canvas.width = rect.width * ratio;
-      canvas.height = rect.height * ratio;
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.scale(ratio, ratio);
-      ctx.lineWidth = 2.6;
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-      ctx.strokeStyle = "#182226";
-    }
-
-    function getPos(e) {
-      const r = canvas.getBoundingClientRect();
-      const src = e.touches ? e.touches[0] : e;
-      return { x: src.clientX - r.left, y: src.clientY - r.top };
-    }
-
-    function startDraw(e) {
-      e.preventDefault();
-      drawing = true;
-      const p = getPos(e);
-      ctx.beginPath();
-      ctx.moveTo(p.x, p.y);
-      if (!hasSigned) {
-        hasSigned = true;
-        document.getElementById("sigPlaceholder").style.display = "none";
-      }
-    }
-    function moveDraw(e) {
-      if (!drawing) return;
-      e.preventDefault();
-      const p = getPos(e);
-      ctx.lineTo(p.x, p.y);
-      ctx.stroke();
-    }
-    function endDraw() { drawing = false; }
-
-    canvas.addEventListener("mousedown", startDraw);
-    canvas.addEventListener("mousemove", moveDraw);
-    window.addEventListener("mouseup", endDraw);
-    canvas.addEventListener("touchstart", startDraw, { passive: false });
-    canvas.addEventListener("touchmove", moveDraw, { passive: false });
-    canvas.addEventListener("touchend", endDraw);
-
-    document.getElementById("clearSigBtn").addEventListener("click", () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      hasSigned = false;
-      document.getElementById("sigPlaceholder").style.display = "grid";
-    });
-
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[s]));
     }
@@ -844,7 +718,6 @@
             ${item.msg ? `<div class="saved-msg">“${escapeHtml(item.msg)}”</div>` : ""}
             <div style="font-size:11px;color:var(--text-sub);margin-top:3px;">${escapeHtml(item.at)}</div>
           </div>
-          <img src="${item.sig}" alt="서명" />
         </div>
       `;
     }
@@ -872,9 +745,9 @@
       const msg = gbMsg.value.trim();
       const toast = document.getElementById("gbToast");
 
-      if (!org || !name || !hasSigned) {
+      if (!org || !name) {
         toast.className = "toast err";
-        toast.textContent = "소속/지역, 성함, 서명을 모두 입력해 주세요.";
+        toast.textContent = "소속/지역과 성함을 모두 입력해 주세요.";
         return;
       }
 
@@ -885,7 +758,6 @@
         org,
         name,
         msg,
-        sig: canvas.toDataURL("image/png"),
         at: new Date().toLocaleString("ko-KR")
       });
       localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
@@ -897,7 +769,6 @@
       document.getElementById("gbName").value = "";
       gbMsg.value = "";
       document.getElementById("msgCount").textContent = "0";
-      document.getElementById("clearSigBtn").click();
       updateCounters();
       renderRecent();
     });
