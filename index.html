@@ -575,12 +575,19 @@
 
   <script>
     /*
-      방명록은 이 기기의 localStorage에만 저장됩니다.
+      방명록 제출은 Google Form 응답으로 전송되어 시트에 모입니다.
+      같은 내용을 이 기기의 localStorage에도 한 번 더 남깁니다(전송 실패 대비).
       운영진용 내보내기는 화면에 노출하지 않고 아래 함수로만 동작합니다.
-        · 주소 뒤에 ?export=csv 를 붙여 열면 CSV가 내려받아집니다.
-        · 콘솔에서 exportGuestbookCsv() 를 실행해도 됩니다.
+        · 주소 뒤에 ?export=csv 를 붙여 열면 이 기기에 남은 기록이 CSV로 내려받아집니다.
     */
     const STORAGE_KEY = "jeonnam_seonggwa_2026_guestbook";
+    const FORM_POST_URL = "https://docs.google.com/forms/d/e/1FAIpQLScmY6XVA64BiP7aRL7mP82Rk2UG07pHXlJtnHalGncHeTJkDw/formResponse";
+    const FORM_ENTRY = {
+      role: "entry.1294928820",
+      region: "entry.1474190454",
+      name: "entry.484303757",
+      phone: "entry.1759824978"
+    };   
     let selectedRole = "강사·가이드";
 
     function loadEntries() {
@@ -617,9 +624,13 @@
       gbPhone.value = gbPhone.value.replace(/[^0-9]/g, "").slice(0, 4);
     });
 
-    document.getElementById("submitGbBtn").addEventListener("click", () => {
-      const region = document.getElementById("gbRegion").value.trim();
-      const name = document.getElementById("gbName").value.trim();
+    const submitBtn = document.getElementById("submitGbBtn");
+
+    submitBtn.addEventListener("click", async () => {
+      const regionEl = document.getElementById("gbRegion");
+      const nameEl = document.getElementById("gbName");
+      const region = regionEl.value.trim();
+      const name = nameEl.value.trim();
       const phone = gbPhone.value.trim();
       const toast = document.getElementById("gbToast");
 
@@ -628,26 +639,52 @@
         toast.textContent = "활동지역, 성함, 전화번호 뒷자리 4자리를 모두 입력해 주세요.";
         return;
       }
+      if (submitBtn.disabled) return;
 
-      const list = loadEntries();
-      list.unshift({
+      const entry = {
         id: Date.now(),
         role: selectedRole,
         region: region,
         name: name,
         phone: phone,
         at: new Date().toLocaleString("ko-KR")
-      });
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "등록 중…";
+
+      let sent = false;
+      try {
+        const params = new URLSearchParams();
+        params.append(FORM_ENTRY.role, entry.role);
+        params.append(FORM_ENTRY.region, entry.region);
+        params.append(FORM_ENTRY.name, entry.name);
+        params.append(FORM_ENTRY.phone, entry.phone);
+        await fetch(FORM_POST_URL, { method: "POST", mode: "no-cors", body: params });
+        sent = true;
+      } catch (_) {
+        sent = false;
+      }
+
+      const list = loadEntries();
+      list.unshift(entry);
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
       } catch (_) {}
 
-      toast.className = "toast ok";
-      toast.textContent = `${region} ${name} 님, 방명록이 등록되었습니다. 감사합니다!`;
+      if (sent) {
+        toast.className = "toast ok";
+        toast.textContent = `${entry.region} ${entry.name} 님, 방명록이 등록되었습니다. 감사합니다!`;
+        regionEl.value = "";
+        nameEl.value = "";
+        gbPhone.value = "";
+      } else {
+        toast.className = "toast err";
+        toast.textContent = "전송이 잠시 지연되고 있습니다. 다시 한 번 눌러 주시고, 계속 안 되면 운영진에게 알려 주세요.";
+      }
 
-      document.getElementById("gbRegion").value = "";
-      document.getElementById("gbName").value = "";
-      gbPhone.value = "";
+      submitBtn.disabled = false;
+      submitBtn.textContent = "방명록 등록하기";
     });
 
     // 운영진용 CSV 내보내기 (화면 비노출)
