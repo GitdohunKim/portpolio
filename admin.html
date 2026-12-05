@@ -667,7 +667,8 @@
     var FRIENDLY = {
       notFound: "시트를 찾을 수 없습니다. 주소가 맞는지, 시트가 삭제되지 않았는지 확인해 주세요.",
       denied: "시트를 읽을 권한이 없습니다. 시트 공유를 '링크가 있는 모든 사용자 · 뷰어'로 바꿔 주세요.",
-      network: "네트워크에 연결하지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요."
+      network: "네트워크에 연결하지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.",
+      blocked: "시트를 읽을 수 없습니다. 시트 공유가 '링크가 있는 모든 사용자 · 뷰어'로 되어 있는지 확인한 뒤 새로고침해 주세요."
     };
 
     function fetchGviz(url) {
@@ -767,7 +768,11 @@
 
       if (kind === "notFound") body = FRIENDLY.notFound;
       else if (kind === "denied") body = FRIENDLY.denied;
-      else if (/Failed to fetch|NetworkError|Load failed/i.test(body)) body = FRIENDLY.network;
+      else if (/Failed to fetch|NetworkError|Load failed/i.test(body)) {
+        // 공유가 풀린 시트도 브라우저에는 연결 실패로 보입니다 → 오프라인이 아니면 공유 설정을 먼저 짚어 줍니다.
+        body = (navigator.onLine === false) ? FRIENDLY.network : FRIENDLY.blocked;
+        hint = (navigator.onLine === false) ? "" : "인터넷 연결이 불안정한 경우에도 같은 안내가 나올 수 있습니다.";
+      }
 
       errTitle.textContent = title;
       errBody.textContent = body;
